@@ -1,0 +1,19 @@
+# Netlify builds the web app in web/ with no extra settings.
+# Add one environment variable in Netlify: ANTHROPIC_API_KEY (optional: APP_PASSWORD). See web/README.md.
+
+[build]
+  base = "web"
+  command = "npm run build"     # reads ../.claude, ../knowledge and ../docs, then builds the React app
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store"

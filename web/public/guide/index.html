@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How the Agentrail War Room was built</title>
+<link rel="stylesheet" href="/site.css" />
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">▲ Agentrail War Room</a>
+  <a href="/">Open the app</a>
+  <a href="/resources.html">Resources</a>
+  <a href="https://github.com/Darren-Gray-2001/Agent-Trail-Experts">Source on GitHub ↗</a>
+</header>
+<main>
+  <div class="eyebrow">How it was built</div>
+  <h1>A go-to-market team of 26 AI agents for a company that sells software for AI agents</h1>
+  <p class="lede">Agentrail is a fictional startup selling a "control plane for AI agents": tracing, evaluations, guardrails, budgets and an agent registry. This project built a team of expert agents with Claude Code to help a consultant take Agentrail to market — and a web app where anyone can talk to them.</p>
+  <ul class="facts">
+    <li>26 agents · 42 skills</li>
+    <li>3 ways to use it: one expert, the whole team, a buyer simulator</li>
+    <li>Built with Claude Code, deployed on Netlify</li>
+    <li>Research dated December 2026</li>
+  </ul>
+
+  <h2>What is different from the class example</h2>
+  <table>
+    <tr><th></th><th>Class example (Experts21)</th><th>This project (Agentrail)</th></tr>
+    <tr><td>Topic</td><td>Opening a coffee shop in Miami</td><td>Selling B2B software for AI agents</td></tr>
+    <tr><td>Experts</td><td>Real estate, permits, coffee, food safety…</td><td>Pricing, enterprise sales, DevRel, security &amp; compliance, fundraising, SaaS contracts…</td></tr>
+    <tr><td>New idea</td><td>—</td><td><strong>Buyer simulator</strong>: three AI buyers (VP Engineering, CISO, Procurement) to practice pitches, security reviews and negotiation, with a scorecard and coaching from the sales lead</td></tr>
+    <tr><td>Whole-team mode</td><td>Ask the whole team</td><td><strong>War Room</strong>: live progress steps, expert cards streaming in parallel, an automatic red-team pass for risky decisions, then one combined answer</td></tr>
+    <tr><td>Design</td><td>Apple-style glass</td><td>Editorial "operations desk": paper, ink and signal orange; dark mode</td></tr>
+  </table>
+
+  <h2>Steps</h2>
+  <ol class="toc">
+    <li><a href="#s1">Create the repository and open it in Claude Code</a></li>
+    <li><a href="#s2">Research the topic</a></li>
+    <li><a href="#s3">Decide who is on the team</a></li>
+    <li><a href="#s4">Build the agents and skills</a></li>
+    <li><a href="#s5">Knowledge folders, brains and personalities</a></li>
+    <li><a href="#s6">Add a buyer simulator</a></li>
+    <li><a href="#s7">Test an agent with your own document</a></li>
+    <li><a href="#s8">Build the web app</a></li>
+    <li><a href="#s9">Deploy on Netlify</a></li>
+  </ol>
+
+  <h2 id="s1"><span class="n">1</span> Create the repository and open it in Claude Code</h2>
+  <p>On GitHub, create a repository named <code>Agent-Trail-Experts</code> with a README. In <a href="https://claude.ai/code">claude.ai/code</a>, start a new session on that repository (the GitHub connector must be connected).</p>
+
+  <h2 id="s2"><span class="n">2</span> Research the topic</h2>
+  <div class="prompt"><span class="label">Prompt</span><p>I'm advising the founders of Agentrail, a startup that sells a control plane for AI agents (tracing, evals, guardrails, cost budgets and an agent registry). Research what it takes to bring this software to market and sell it: the AI agent market and its growth, target customers and buyer personas, competitors (observability, eval, gateway and AI-governance tools, including recent funding and acquisitions), how they price, go-to-market channels, SaaS unit economics, security/legal/compliance requirements (SOC 2, ISO 42001, EU AI Act), the go-to-market team to hire, and the biggest risks. Write a short product brief for Agentrail with clearly labelled assumptions. Put everything in a docs folder (one markdown file per topic plus a README index and a sources file), cite sources with dates, and push to main.</p></div>
+  <p class="note">Result: <code>docs/00-product-brief.md</code> to <code>docs/10-sources.md</code>, plus a decision log. Agentrail's own numbers are labelled as assumptions because the company is fictional.</p>
+
+  <h2 id="s3"><span class="n">3</span> Decide who is on the team</h2>
+  <div class="prompt"><span class="label">Prompt</span><p>If I were a consultant taking this software to market, which experts would I want around me (strategy, product and technical, sales, marketing, finance, legal and security, people, quality control)? Use the research in docs. For each role give a one-line job description, then define the skills they need, showing which agents share each skill. Save it to docs/expert-roster.md and push to main.</p></div>
+
+  <h2 id="s4"><span class="n">4</span> Build the agents and skills</h2>
+  <div class="prompt"><span class="label">Prompt</span><p>Read the official Claude Code docs on subagents (https://code.claude.com/docs/en/sub-agents) and skills (https://code.claude.com/docs/en/skills). Build every agent in docs/expert-roster.md as a project subagent in .claude/agents/ and every skill in .claude/skills/&lt;skill-name&gt;/SKILL.md, wired to the agents that use them. Add an orchestrator that routes any question to the right experts and returns one combined answer, a read-only red-team reviewer, and a meta agent that builds new agents and skills. Add a CLAUDE.md that explains the team and a script that validates it. Push to main.</p></div>
+
+  <h2 id="s5"><span class="n">5</span> Knowledge folders, brains and personalities</h2>
+  <div class="prompt"><span class="label">Prompt</span><p>Give every agent a knowledge folder (knowledge/&lt;agent-name&gt;/ with a README) and make each agent read it before answering. Pick a model for each agent — opus for strategy, pricing, finance, legal and big deals; sonnet for most specialist work; haiku for short, fast outputs — and give each one a first name, a voice and a working style. Put it all in a table in docs/agent-brains.md and push to main.</p></div>
+  <p>The team: Marisol runs it, Nadia prices, Marcus sells, Ruth handles contracts, Dev handles security, Bram red-teams. Full list in <code>docs/agent-brains.md</code>.</p>
+
+  <h2 id="s6"><span class="n">6</span> Add a buyer simulator</h2>
+  <div class="prompt"><span class="label">Prompt</span><p>Add three simulated buyers I can practice selling to: a skeptical VP of Engineering at a fintech with six agents in production, a CISO at a HIPAA-regulated health-tech company, and a procurement manager who negotiates hard on price and terms. They stay in character, push back like real buyers, and step out of character to score my pitch when I type /feedback. Give them fictional company backgrounds and knowledge folders, update the roster and push to main.</p></div>
+
+  <h2 id="s7"><span class="n">7</span> Test an agent with your own document</h2>
+  <p>Add a document to an agent's knowledge folder on GitHub (Add file → Create new file), commit to main, then ask that agent about it. Example: the sample <code>knowledge/enterprise-sales-lead/brightwell-deal-notes.md</code>.</p>
+  <div class="prompt"><span class="label">Prompt</span><p>Pull the latest from main. @agent-enterprise-sales-lead Using the Brightwell deal notes in your knowledge folder, qualify this deal with MEDDPICC and tell me the next three actions. Say which documents you used.</p></div>
+
+  <h2 id="s8"><span class="n">8</span> Build the web app</h2>
+  <div class="prompt"><span class="label">Prompt</span><p>Build a React web app in web/ with three modes: (1) Experts — a sidebar of every agent grouped by area, a chat window and a profile panel showing name, model, voice, skills and knowledge files; (2) War Room — ask the whole team: the orchestrator picks experts, they answer in parallel as live cards, risky decisions go to the red team, and the orchestrator streams one combined answer; (3) Buyer Simulator — chat with a simulated buyer, get their scorecard, and get coaching from the sales lead. Read the agents, skills and knowledge folders at build time. All Claude API calls run in Netlify Functions with the key in an ANTHROPIC_API_KEY environment variable, never in the browser; support an optional APP_PASSWORD. Add a netlify.toml at the repo root, a How-it-was-built page and a Resources page. Test that it builds, then push to main.</p></div>
+
+  <h2 id="s9"><span class="n">9</span> Deploy on Netlify</h2>
+  <ol>
+    <li>At <a href="https://app.netlify.com">app.netlify.com</a>: <strong>Add new project → Import an existing project → GitHub</strong>, pick <code>Agent-Trail-Experts</code>.</li>
+    <li>Leave the build settings alone — <code>netlify.toml</code> fills them in.</li>
+    <li>Under <strong>Environment variables</strong>, add <code>ANTHROPIC_API_KEY</code> (from platform.claude.com → API keys) and tick "Contains secret values". Optional: <code>APP_PASSWORD</code>.</li>
+    <li>Click <strong>Deploy</strong>. Every push to main redeploys automatically.</li>
+  </ol>
+  <p class="note">Each question costs API credit — a War Room question runs 4 to 7 model calls. Set <code>APP_PASSWORD</code> if you share the link widely.</p>
+</main>
+<script src="/copy.js"></script>
+</body>
+</html>
